@@ -6,8 +6,8 @@
        WORKING-STORAGE SECTION. 
        01 WS-PRODUCT-NAME  PIC X(20).
        01 WS-HT-MIN-AMOUNT PIC 9(3)V99   VALUE 100.
-       01 WS-DISCOUNT-RATE PIC 9(3)V99   VALUE 0.9.
-       01 WS-TVA-RATE      PIC 9(3)V99   VALUE 1.20.
+       01 WS-DISCOUNT-FACTOR PIC 9(3)V99   VALUE 0.9.
+       01 WS-TVA-FACTOR      PIC 9(3)V99   VALUE 1.20.
        01 WS-HT-PRICE      PIC 9(6)V99.
        01 WS-HT-DISCOUNTED PIC 9(6)V99.
        01 WS-TTC-PRICE     PIC ZZZ,ZZ9.99.
@@ -19,20 +19,21 @@
            DISPLAY "Quel est le prix ?".
            ACCEPT WS-HT-PRICE.
       
-      *    Vérification si le prix HT est supérieur à 100€
+      *    Vérification si le prix HT est supérieur au prix minimum pour
+      *    Obtenir la remise de 10%.
       *    Si c'est le cas, la variable WS-HT-DISCOUNTED contiendra le
-      *    prix HT -10%. le prix TTC sera ensuite calculé sur le
-      *    prix HT remisé x 1.20
+      *    prix HT remisé de 10%. le prix TTC sera ensuite calculé sur 
+      *    le prix HT remisé x le coeff multiplicateur de la TVA.
       *    Sinon, le prix TTC sera calculé sur le prix HT non remisé
-      *    x 1.20 
+      *    x coeff multiplicateur de TVA.
            IF WS-HT-PRICE > WS-HT-MIN-AMOUNT 
            THEN
               COMPUTE WS-HT-DISCOUNTED ROUNDED = WS-HT-PRICE * 
-              WS-DISCOUNT-RATE 
+              WS-DISCOUNT-FACTOR 
               COMPUTE WS-TTC-PRICE ROUNDED = WS-HT-DISCOUNTED * 
-              WS-TVA-RATE 
+              WS-TVA-FACTOR
            ELSE
-           COMPUTE WS-TTC-PRICE ROUNDED = WS-HT-PRICE * WS-TVA-RATE 
+           COMPUTE WS-TTC-PRICE ROUNDED = WS-HT-PRICE * WS-TVA-FACTOR 
            END-IF.
          
 
